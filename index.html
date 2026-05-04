@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Brilho Rápido — Controle de Atendimentos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Brilho Rápido</h1>
+    <p>Controle de Atendimentos</p>
+  </header>
+
+  <main class="container">
+    <form id="form-atendimento" class="form">
+      <div class="form-row">
+        <label for="cliente">Nome do cliente</label>
+        <input type="text" id="cliente" name="cliente" placeholder="Nome do cliente">
+      </div>
+
+      <div class="form-row">
+        <label for="servico">Serviço</label>
+        <select id="servico" name="servico">
+          <option value="" disabled selected>Selecione o serviço</option>
+          <option value="Lavagem simples">Lavagem simples</option>
+          <option value="Lavagem completa">Lavagem completa</option>
+          <option value="Com cera">Com cera</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="placa">Placa (opcional)</label>
+        <input type="text" id="placa" name="placa" placeholder="ABC-1234">
+      </div>
+
+      <div class="form-row actions">
+        <button type="submit" class="btn btn-primary">Adicionar</button>
+        <span id="erro" class="erro" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section class="lista-wrapper">
+      <h2>Atendimentos do dia (<span id="total-atendidos">0</span>)</h2>
+      <ul id="lista-atendimentos" class="lista"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
